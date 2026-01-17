@@ -1,8 +1,21 @@
+# Python
 __pycache__/
 *.pyc
-.env
 .venv/
 venv/
+
+# Environment & secrets
+.env
+
+# Generated runs & outputs
 runs/
-tmp/
+engine/video/
+engine/video/**/*.mp4
+engine/video/**/*.png
+engine/video/**/*.wav
+
+# Local audio/image caches
+ai-audio/
+
+# OS junk
 .DS_Store
