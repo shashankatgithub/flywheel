@@ -10,6 +10,8 @@ First, if you haven't already, install uv:
 
 ```bash
 pip install uv
+pip install crewai
+crewai run
 ```
 
 Next, navigate to your project directory and install the dependencies:
