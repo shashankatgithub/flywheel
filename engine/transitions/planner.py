@@ -1,5 +1,5 @@
 import random
-from typing import List, Dict
+from typing import List, Dict, Optional
 from engine.motion import list_transitions
 
 
@@ -48,7 +48,7 @@ TRANSITION_DURATIONS = {
 def plan_transitions(
     num_clips: int,
     style: str = "default",
-    seed: int | None = None,
+    seed: Optional[int] = None,
     dry_run: bool = False,
 ) -> List[Dict]:
     """

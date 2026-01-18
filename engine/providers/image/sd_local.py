@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 from engine.providers.image.base import ImageProvider
 from engine.core.registry import registry
@@ -31,7 +31,7 @@ class StableDiffusionLocalProvider(ImageProvider):
     def run(
         self,
         prompts: List[str],
-        output_dir: Path | None = None,
+        output_dir: Optional[Path] = None,
         **kwargs,
     ) -> Dict[str, Any]:
         """

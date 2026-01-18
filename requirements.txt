@@ -1,0 +1,14 @@
+langgraph
+langchain
+openai
+python-dotenv
+ffmpeg-python
+pillow
+gTTS
+requests
+diffusers
+transformers
+accelerate
+torch
+streamlit
+opencv-python

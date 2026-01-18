@@ -1,7 +1,7 @@
 import os
 import requests
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 from engine.providers.base import BaseProvider
 from engine.core.registry import registry
@@ -38,7 +38,7 @@ class PexelsStockVideoProvider(BaseProvider):
         self,
         queries: List[str],
         per_query: int = 1,
-        output_dir: Path | None = None,
+        output_dir: Optional[Path] = None,
         max_duration: int = 15,
         **kwargs,
     ) -> Dict[str, Any]:

@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 from engine.providers.voice.base import VoiceProvider
 from engine.audio.voice import generate_voiceover
@@ -35,7 +35,7 @@ class OpenAIVoiceProvider(VoiceProvider):
         self,
         text: str,
         voice: str = "alloy",
-        output_path: Path | None = None,
+        output_path: Optional[Path] = None,
         **kwargs,
     ) -> Dict[str, Any]:
         """

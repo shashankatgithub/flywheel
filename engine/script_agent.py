@@ -1,5 +1,5 @@
 import os
-from typing import List, Dict
+from typing import List, Dict, Optional
 from openai import OpenAI
 
 DEFAULT_DURATION_MINUTES = 8
@@ -40,13 +40,13 @@ Only output narration text.
 
 def call_llm(prompt: str) -> str:
     client = get_client()
-    response = client.responses.create(
-        model="gpt-4.1",
-        input=prompt,
-        max_output_tokens=2048,
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=2048,
         temperature=0.7,
     )
-    return response.output_text.strip()
+    return response.choices[0].message.content.strip()
 
 
 def split_into_beats(script: str, beats: int) -> List[str]:
@@ -67,7 +67,7 @@ def generate_script_package(
     idea: str,
     minutes: int = DEFAULT_DURATION_MINUTES,
     beats: int = 40,
-    script_override: str | None = None,
+    script_override: Optional[str] = None,
 ) -> Dict:
     if script_override and script_override.strip():
         script = script_override.strip()

@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 import os
 from base64 import b64decode
 
@@ -40,7 +40,7 @@ class OpenAIImageProvider(ImageProvider):
         prompts: List[str],
         size: str = "1024x1024",
         quality: str = "standard",
-        output_dir: Path | None = None,
+        output_dir: Optional[Path] = None,
         **kwargs,
     ) -> Dict[str, Any]:
         """
