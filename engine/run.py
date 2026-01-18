@@ -1,5 +1,6 @@
 import subprocess
 from pathlib import Path
+from typing import Optional
 
 from engine.image_gen import generate_image
 from engine.motion import apply_zoom
@@ -80,7 +81,7 @@ def run_story(
     story=None,
     fresh: bool = False,
     style: str = "cinematic",
-    output_dir: Path | None = None,
+    output_dir: Optional[Path] = None,
     long: bool = False,
     minutes: int = 8,
     burn_captions: bool = False,

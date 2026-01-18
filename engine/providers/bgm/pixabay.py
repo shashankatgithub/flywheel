@@ -1,7 +1,7 @@
 import os
 import requests
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 from engine.providers.bgm.base import BGMProvider
 from engine.core.registry import registry
@@ -33,7 +33,7 @@ class PixabayBGMProvider(BGMProvider):
         self,
         duration_seconds: float,
         mood: str = "cinematic",
-        output_path: Path | None = None,
+        output_path: Optional[Path] = None,
         **kwargs,
     ) -> Dict[str, Any]:
 
