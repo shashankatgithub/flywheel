@@ -1,6 +1,9 @@
 import subprocess
 from pathlib import Path
 from typing import Optional
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 from engine.image_gen import generate_image
 from engine.motion import apply_zoom

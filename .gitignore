@@ -19,3 +19,6 @@ ai-audio/
 
 # OS junk
 .DS_Store
+
+# Runtime Artifacts
+report.md
