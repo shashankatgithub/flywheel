@@ -18,8 +18,10 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'AI LLMs',
-        'current_year': str(datetime.now().year)
+        'topic': 'Why is Mahashivratri celebrated?',
+        'theme': 'Hindu Mythology',
+        'current_year': str(datetime.now().year),
+        'language': 'Hindi'
     }
 
     try:

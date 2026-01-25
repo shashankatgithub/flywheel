@@ -337,7 +337,7 @@ if __name__ == "__main__":
     approve = "--approve" in sys.argv
 
     style = "cinematic"
-    minutes = 8
+    minutes = 2
 
     if "--style" in sys.argv:
         idx = sys.argv.index("--style")

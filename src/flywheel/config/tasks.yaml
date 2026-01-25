@@ -1,17 +1,195 @@
-research_task:
+discover_topics_task:
   description: >
-    Conduct a thorough research about {topic}
+    Identify content topics for the {theme}. Conduct a thorough research about {topic}
     Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
-  expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    the current year is {current_year} and in {language} language, youtube and instagram first.
+    Use:
+    - Channel metadata (category, language, platform)
+    - Niche definition
+    - Brand ideology (if provided)
 
-reporting_task:
-  description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    Focus on YouTube and Instagram-first content opportunities.
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    A list of 10–15 content topics with a brief explanation for each,
+    formatted as a markdown list.
+  agent: topic_strategist
+
+score_topics_task:
+  description: >
+    Score and rank the identified topics based on their probability
+    of going viral on YouTube and Instagram.
+
+    Consider:
+    - Trend relevance
+    - Audience curiosity
+    - Emotional pull
+    - Platform compatibility
+  expected_output: >
+    A ranked table of topics with a "Viral Probability Score" (1–10)
+    and a short justification for each score.
+  agent: research_analyst
+
+research_storylines_task:
+  description: >
+    Research the top-ranked topics in {language} language and extract proven storylines.
+
+    For each selected topic, identify:
+    - Highly viewed examples
+    - Frequently shared narratives
+    - Emerging or trending angles
+  expected_output: >
+    A structured list of storylines in {language} language grouped by topic, including
+    references to why each storyline performs well.
+  agent: storyline_analyst
+
+score_storylines_task:
+  description: >
+    Score each storyline using the following criteria:
+    - Viewership potential
+    - Engagement potential
+    - Shareability potential
+
+    Rank storylines within each topic.
+  expected_output: >
+    A comparison table with columns:
+    Topic | Storyline | Viewership Score | Engagement Score | Shareability Score
+  agent: storyline_analyst
+
+select_storyline_task:
+  description: >
+    Select the single best storyline of {language} language based on the highest overall score
+    and strategic fit for YouTube and Instagram.
+  expected_output: >
+    A clear statement of the selected storyline with reasoning
+    for why it was chosen.
+  agent: research_analyst
+
+write_script_task:
+  description: >
+    Write a ~500 word script in {language} language based on the selected storyline.
+
+    Requirements:
+    - Strong hook in the first 3 seconds
+    - Clear narrative arc
+    - Optimized pacing for YouTube Shorts
+    - Sections adaptable for Instagram Reels
+    - The script should be 30 seconds to 60 seconds long based on the content and should include a call to action at the end.
+    - Increase the number of scenes to match pacing of narration.
+    - Scenes should be detailed complementing the narration.
+    - More than one scene can also be used to transition during the same narration.
+  expected_output: >
+    A complete 500-word script in {language} language formatted in markdown.
+  agent: scriptwriter
+
+critique_script_task:
+  description: >
+    Review and critique the script.
+
+    Provide feedback on:
+    - Hook effectiveness
+    - Pacing
+    - Clarity
+    - Emotional impact
+  expected_output: >
+    A detailed critique with actionable improvement suggestions.
+  agent: script_editor
+
+revise_script_task:
+  description: >
+    Revise the script based on the critique.
+
+    Output BOTH:
+    - Original version
+    - Revised version
+  expected_output: >
+    A markdown document containing:
+    1. Original Script
+    2. Revised Script
+    3. Changes made in original script with reasoning 
+  agent: scriptwriter
+
+human_approval_task:
+  description: >
+    Present scripts for human approval.
+
+    Allow for:
+    - Approval of original version
+    - Approval of revised version
+    - Merge of both into a final version
+  expected_output: >
+    A summary stating which version was approved and the final merged script.
+  agent: script_editor
+
+handoff_to_production_task:
+  description: >
+    Finalize the approved script and declare readiness for production.
+  expected_output: >
+    A production-ready script with a confirmation message:
+    "Approved for Creative Production".
+  agent: creative_producer
+
+create_scenes_task:
+  description: >
+    Break the approved script into individual scenes.
+
+    For each scene provide:
+    - Scene number
+    - On-screen narration
+    - Visual description
+    - Duration (seconds)
+  expected_output: >
+    A structured scene list formatted in markdown.
+  agent: scene_director
+
+generate_visuals_task:
+  description: >
+    Generate a vertical (9:16) visual for each scene using
+    OpenAI image generation.
+
+    Use the tool "Generate Scene Images" with newline-separated scene prompts.
+
+    Each visual must:
+    - Match the scene description
+    - Be visually engaging
+    - Be suitable for short-form social video
+  expected_output: >
+    A list of generated image file references mapped to scene numbers.
+  agent: visual_generator
+
+generate_audio_task:
+  description: >
+    Generate:
+    1. Voiceover audio from the script using OpenAI TTS
+    2. Background music that complements the tone of the video using Pixabay
+
+    Use the tool "Generate Voice and Music" and then generate captions using
+    the tool "Generate Captions (SRT)".
+
+    Ensure:
+    - Clear narration
+    - Music does not overpower voice
+  expected_output: >
+    File references for:
+    - Voiceover audio
+    - Background music
+    - Captions (SRT)
+  agent: audio_producer
+
+assemble_video_task:
+  description: >
+    Assemble the final vertical video by combining:
+    - Scene visuals
+    - Voiceover narration
+    - Background music
+
+    Use the tool "Assemble Final Video".
+
+    Provide the SRT path separately even if captions are not burned-in.
+
+    Output must:
+    - Be 9:16 aspect ratio
+    - Meet YouTube Shorts & Instagram Reels specs
+  expected_output: >
+    A final rendered video file (MP4), the captions file (SRT), and a confirmation message:
+    "Video ready for publishing".
+  agent: video_assembler

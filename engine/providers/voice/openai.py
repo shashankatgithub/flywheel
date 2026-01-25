@@ -50,6 +50,7 @@ class OpenAIVoiceProvider(VoiceProvider):
         generate_voiceover(
             text=text,
             output_path=output_path,
+            voice=voice,
         )
 
         return {
