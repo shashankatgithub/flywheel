@@ -15,6 +15,7 @@ class VoiceProvider(BaseProvider, ABC):
         *,
         output_path: Path,
         voice: str = "ash",
+        instructions: Optional[str] = None,
         model: str = "gpt-4o-mini-tts",
     ) -> Path:
         raise NotImplementedError

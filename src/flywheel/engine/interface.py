@@ -102,6 +102,7 @@ class Engine:
         *,
         output_path: PathLike,
         voice: str = "ash",
+        instructions: Optional[str] = None,
         provider: Optional[str] = None,
     ) -> str:
         provider = provider or self.config.voice_provider
@@ -112,6 +113,7 @@ class Engine:
             narration_text,
             output_path=Path(output_path),
             voice=voice,
+            instructions=instructions,
         )
         return str(path)
 
@@ -124,6 +126,7 @@ class Engine:
         fps: int = 24,
         clip_duration: float = 3.0,
         transition_duration: float = 0.5,
+        transitions: Optional[Sequence[str]] = None,
         provider: Optional[str] = None,
     ) -> str:
         provider = provider or self.config.assembly_provider
@@ -137,6 +140,7 @@ class Engine:
             fps=int(fps),
             clip_duration=float(clip_duration),
             transition_duration=float(transition_duration),
+            transitions=list(transitions) if transitions is not None else None,
         )
         return str(out)
 

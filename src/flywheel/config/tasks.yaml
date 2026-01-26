@@ -12,6 +12,7 @@ discover_topics_task:
   expected_output: >
     A list of 10–15 content topics with a brief explanation for each,
     formatted as a markdown list.
+  output_file: output/tasks/discover_topics_task.md
   agent: topic_strategist
 
 score_topics_task:
@@ -27,6 +28,7 @@ score_topics_task:
   expected_output: >
     A ranked table of topics with a "Viral Probability Score" (1–10)
     and a short justification for each score.
+  output_file: output/tasks/score_topics_task.md
   agent: research_analyst
 
 research_storylines_task:
@@ -40,6 +42,7 @@ research_storylines_task:
   expected_output: >
     A structured list of storylines in {language} language grouped by topic, including
     references to why each storyline performs well.
+  output_file: output/tasks/research_storylines_task.md
   agent: storyline_analyst
 
 score_storylines_task:
@@ -53,6 +56,7 @@ score_storylines_task:
   expected_output: >
     A comparison table with columns:
     Topic | Storyline | Viewership Score | Engagement Score | Shareability Score
+  output_file: output/tasks/score_storylines_task.md
   agent: storyline_analyst
 
 select_storyline_task:
@@ -62,6 +66,7 @@ select_storyline_task:
   expected_output: >
     A clear statement of the selected storyline with reasoning
     for why it was chosen.
+  output_file: output/tasks/select_storyline_task.md
   agent: research_analyst
 
 write_script_task:
@@ -83,9 +88,13 @@ write_script_task:
     - Increase the number of scenes to match pacing of narration.
     - Scenes should be detailed complementing the narration.
     - More than one scene can also be used to transition during the same narration.
+    - The script should also have voiceIntructions to guide the tone and style of narration.
+      (Example : Speak in a cheerful and positive tone., Confident but not aggressive., etc)
   expected_output: >
-    A complete script for 30 to 60 seconds in {language} language formatted in markdown,
-    using [Scene N: ...] blocks and **Narrator:** speaker lines (see format contract).
+    - A complete script for 30 to 60 seconds in {language} language formatted in markdown,
+      using [Scene N: ...] blocks and **Narrator:** speaker lines (see format contract).
+    - voiceIntructions
+  output_file: output/tasks/write_script_task.md
   agent: scriptwriter
 
 critique_script_task:
@@ -102,6 +111,7 @@ critique_script_task:
     - Emotional impact
   expected_output: >
     A detailed critique with actionable improvement suggestions.
+  output_file: output/tasks/critique_script_task.md
   agent: script_editor
 
 revise_script_task:
@@ -111,6 +121,7 @@ revise_script_task:
     IMPORTANT: Preserve the script markup contract. The revised script MUST still use:
     - [Scene N: ...]
     - **Narrator:**
+    - voiceInstructions
     Do NOT translate these keywords even when {language} is not English.
 
     Output BOTH:
@@ -121,6 +132,7 @@ revise_script_task:
     1. Original Script
     2. Revised Script
     3. Changes made in original script with reasoning 
+  output_file: output/tasks/revise_script_task.md
   agent: scriptwriter
 
 human_approval_task:
@@ -136,6 +148,7 @@ human_approval_task:
     - Merge of both into a final version
   expected_output: >
     A summary stating which version was approved and the final merged script.
+  output_file: output/tasks/human_approval_task.md
   agent: script_editor
 
 handoff_to_production_task:
@@ -144,11 +157,13 @@ handoff_to_production_task:
   expected_output: >
     A production-ready script with a confirmation message:
     "Approved for Creative Production".
+  output_file: output/tasks/handoff_to_production_task.md
   agent: creative_producer
 
 create_scenes_task:
   description: >
     Convert the provided script from previous task into a structured storyboard suitable for a vertical short-form video.
+    Available transition options [fade, fadeblack, fadewhite, wiperight, wipeleft, wipeup, wipedown, zoomin, cut]
 
     INPUT FORMAT REQUIREMENT:
     - The script MUST contain scene headers in this exact form: [Scene N: ...]
@@ -157,20 +172,29 @@ create_scenes_task:
 
     IMPORTANT:
     - Each scene must include MULTIPLE interrelated images ("shots") that create transitions/pacing within the same scene.
-    - Shots within a scene must be visually coherent (same location/characters/palette) but vary camera framing for movement.
-
-    Use the tool "Create Scenes".
-    Set shots_per_scene = {shots_per_scene}.
+    - Shots within a scene must be visually coherent (same location/characters/palette) but vary camera framing or actions for movement.
 
     Output a JSON storyboard containing:
-    - narration_text (full voiceover)
-    - scenes[] with: scene number, description, narration (per-scene), shots[]
-    - shots[] flattened with shot_id and prompt
+    - narration_text (combined full voiceover)
+    - voiceInstructions
+    - scenes[] with: scene, scene_id, description, narration (per-scene), shots[]
+      scene is number starting from 1
+      scene_id is "sceneXX" (e.g., scene01, scene02)
+      description is a brief summary of the scene setting and action
+      narration is the voiceover text for that scene only
+      shots[] contains:
+        - shot_id: "sceneXX-A", "sceneXX-B", etc.
+        - prompt: detailed visual description for image generation
+        - transition: one of the available transition options to next shot
+        - scene to link back to scenes
+    - shots[] flattened with shot_id and prompt and scene to link back to scenes to generate detailed visuals
   expected_output: >
     A JSON object with keys:
     - narration_text
+    - voiceInstructions
     - scenes (array)
-    - shots (array of {shot_id, prompt, scene})
+    - shots (array of {shot_id, prompt, tranistion})
+  output_file: output/tasks/create_scenes_task.json
   agent: scene_director
 
 generate_visuals_task:
@@ -178,7 +202,9 @@ generate_visuals_task:
     Generate vertical (9:16) images for each planned SHOT in the storyboard.
 
     Use the tool "Generate Scene Images".
-    Pass shots_json = the storyboard.shots array from the previous task.
+    Pass:
+    - shots_json = {create_scenes_task.shots}
+
     Set output_dir = {images_output_dir}.
     Use size = 1024x1536 and quality = auto (vertical 9:16).
 
@@ -190,6 +216,7 @@ generate_visuals_task:
     A JSON object containing:
     - output_dir
     - image_paths (ordered list aligned to storyboard.shots)
+  output_file: output/tasks/generate_visuals_task.json
   agent: visual_generator
 
 generate_audio_task:
@@ -198,6 +225,7 @@ generate_audio_task:
 
     Use the tool "Generate Narration Audio".
     Set output_path = {audio_output_path}.
+    Set instructions = {create_scenes_task.voiceInstructions}
 
     Ensure:
     - Clear narration
@@ -212,6 +240,12 @@ assemble_video_task:
     Assemble the final vertical MP4 by combining ALL generated shot images (in order) with the narration audio.
 
     Use the tool "Assemble Final Video".
+
+    IMPORTANT :
+    - Extract transitions from {create_scenes_task.shots}
+    - Match each transition to its corresponding image by shot_id order
+    - Pass transitions as an ordered array aligned with image_paths
+    
     Inputs:
     - image_paths from the visuals tool output (this includes scene01-A/B/etc)
     - audio_path from the narration tool output (pass this as voice_path to the tool)

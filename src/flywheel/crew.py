@@ -5,7 +5,6 @@ from typing import List
 
 from flywheel.tools import (
     AssembleVideoTool,
-    CreateScenesTool,
     GenerateNarrationAudioTool,
     GenerateSceneImagesTool,
 )
@@ -54,7 +53,6 @@ class Flywheel():
     def scene_director(self) -> Agent:
         return Agent(
             config=self.agents_config['scene_director'], # type: ignore[index]
-            tools=[CreateScenesTool()],
             verbose=True
         )
 
@@ -170,6 +168,7 @@ class Flywheel():
             agents=self.agents, # Automatically created by the @agent decorator
             tasks=self.tasks, # Automatically created by the @task decorator
             process=Process.sequential,
+            max_iterations=1,
             verbose=True,
             # process=Process.hierarchical, # In case you wanna use that instead https://docs.crewai.com/how-to/Hierarchical/
         )

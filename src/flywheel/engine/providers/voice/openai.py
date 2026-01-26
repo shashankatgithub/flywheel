@@ -28,15 +28,25 @@ class OpenAIVoiceProvider(VoiceProvider):
         *,
         output_path: Path,
         voice: str = "ash",
+        instructions: Optional[str] = None,
         model: str = "gpt-4o-mini-tts",
     ) -> Path:
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
-        with self.client.audio.speech.with_streaming_response.create(
-            model=model,
-            voice=voice,
-            input=text,
-        ) as response:
-            response.stream_to_file(output_path)
+        request_kwargs: Dict[str, Any] = {
+            "model": model,
+            "voice": voice,
+            "input": text,
+        }
+        if instructions and instructions.strip():
+            request_kwargs["instructions"] = instructions.strip()
+
+        try:
+            with self.client.audio.speech.with_streaming_response.create(**request_kwargs) as response:
+                response.stream_to_file(output_path)
+        except TypeError:
+            request_kwargs.pop("instructions", None)
+            with self.client.audio.speech.with_streaming_response.create(**request_kwargs) as response:
+                response.stream_to_file(output_path)
 
         return output_path

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import logging
 import os
 from base64 import b64decode
 from pathlib import Path
@@ -9,6 +11,11 @@ import requests
 from openai import BadRequestError, OpenAI
 
 from flywheel.engine.providers.image.base import ImageGenRequest, ImageProvider
+
+
+logger = logging.getLogger(__name__)
+if not logging.getLogger().handlers:
+    logging.basicConfig(level=logging.INFO)
 
 
 class OpenAIImageProvider(ImageProvider):
@@ -162,14 +169,26 @@ class OpenAIImageProvider(ImageProvider):
 
         # Prefer base64 responses where supported.
         try:
+            logger.info(
+                "OpenAI images.generate request body: %s",
+                json.dumps({**kwargs, "response_format": "b64_json"}, ensure_ascii=False),
+            )
             return self.client.images.generate(**{**kwargs, "response_format": "b64_json"})
         except TypeError:
             # SDK versions may not accept response_format as a kwarg.
+            logger.info(
+                "OpenAI images.generate request body: %s",
+                json.dumps(kwargs, ensure_ascii=False),
+            )
             return self.client.images.generate(**kwargs)
         except BadRequestError as e:
             # Some image backends reject response_format; fall back to default response.
             msg = str(e)
             if "unknown parameter" in msg.lower() and "response_format" in msg.lower():
+                logger.info(
+                    "OpenAI images.generate request body: %s",
+                    json.dumps(kwargs, ensure_ascii=False),
+                )
                 return self.client.images.generate(**kwargs)
             raise
 
