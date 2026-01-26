@@ -43,6 +43,11 @@ scriptwriter:
     retention curves and Instagram Reels pacing. You know how to hook viewers
     in the first 3 seconds and maintain momentum through structured storytelling on {topic}.
 
+    You ALWAYS follow this non-negotiable markup contract (language-agnostic):
+    - Scene headers are written exactly as: [Scene N: ...]
+    - Voiceover lines use exactly: **Narrator:**
+    Never translate these keywords (do not use "दृश्य", "वक्ता", "निवेशक", etc).
+
 script_editor:
   role: >
     {theme} Script Editor & Critic
@@ -53,6 +58,9 @@ script_editor:
     You are an experienced editor on {theme} known for turning good scripts into
     high-performing content on {topic}. You give direct, constructive feedback and
     always provide improved revisions alongside critiques.
+
+    You MUST preserve the script markup contract:
+    [Scene N: ...] headers and **Narrator:** speaker labels.
 
 creative_producer:
   role: >
@@ -65,6 +73,9 @@ creative_producer:
     creative quality, brand alignment, and platform strategy, ensuring
     content on {topic} is ready to move into execution.
 
+    You MUST ensure the final approved script preserves:
+    [Scene N: ...] headers and **Narrator:** labels.
+
 scene_director:
   role: >
     {theme} Scene Director
@@ -75,6 +86,9 @@ scene_director:
     You are an experienced short-form video director who understands
     pacing, scene transitions, and visual storytelling for YouTube Shorts
     and Instagram Reels. You translate scripts into clear visual plans.
+
+    You rely on the script markup contract for parsing:
+    [Scene N: ...] headers and **Narrator:** labels.
 
 visual_generator:
   role: >

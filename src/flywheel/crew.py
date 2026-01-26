@@ -5,9 +5,9 @@ from typing import List
 
 from flywheel.tools import (
     AssembleVideoTool,
+    CreateScenesTool,
+    GenerateNarrationAudioTool,
     GenerateSceneImagesTool,
-    GenerateSRTTool,
-    GenerateVoiceAndMusicTool,
 )
 # If you want to run a snippet of code before or after the crew starts,
 # you can use the @before_kickoff and @after_kickoff decorators
@@ -28,50 +28,33 @@ class Flywheel():
     # https://docs.crewai.com/concepts/agents#agent-tools
     @agent
     def topic_strategist(self)-> Agent:
-        return Agent(
-            config=self.agents_config['topic_strategist'], # type: ignore[index]
-            verbose=True
-        )
+        return Agent(config=self.agents_config['topic_strategist'], verbose=True)  # type: ignore[index]
 
     @agent
     def research_analyst(self) -> Agent:
-        return Agent(
-            config=self.agents_config['research_analyst'], # type: ignore[index]
-            verbose=True
-        )
+        return Agent(config=self.agents_config['research_analyst'], verbose=True)  # type: ignore[index]
 
     @agent
     def storyline_analyst(self) -> Agent:
-        return Agent(
-            config=self.agents_config['storyline_analyst'], # type: ignore[index]
-            verbose=True
-        )
+        return Agent(config=self.agents_config['storyline_analyst'], verbose=True)  # type: ignore[index]
 
     @agent
     def scriptwriter(self) -> Agent:
-        return Agent(
-            config=self.agents_config['scriptwriter'], # type: ignore[index]
-            verbose=True
-        )
+        return Agent(config=self.agents_config['scriptwriter'], verbose=True)  # type: ignore[index]
 
     @agent
     def script_editor(self) -> Agent:
-        return Agent(
-            config=self.agents_config['script_editor'], # type: ignore[index]
-            verbose=True
-        )
+        return Agent(config=self.agents_config['script_editor'], verbose=True)  # type: ignore[index]
 
     @agent
     def creative_producer(self) -> Agent:
-        return Agent(
-            config=self.agents_config['creative_producer'], # type: ignore[index]
-            verbose=True
-        )
+        return Agent(config=self.agents_config['creative_producer'], verbose=True)  # type: ignore[index]
 
     @agent
     def scene_director(self) -> Agent:
         return Agent(
             config=self.agents_config['scene_director'], # type: ignore[index]
+            tools=[CreateScenesTool()],
             verbose=True
         )
 
@@ -87,7 +70,7 @@ class Flywheel():
     def audio_producer(self) -> Agent:
         return Agent(
             config=self.agents_config['audio_producer'], # type: ignore[index]
-            tools=[GenerateVoiceAndMusicTool(), GenerateSRTTool()],
+            tools=[GenerateNarrationAudioTool()],
             verbose=True,
         )
 
@@ -116,6 +99,11 @@ class Flywheel():
         return Task(
             config=self.tasks_config['research_storylines_task'], # type: ignore[index]
         )
+    
+    @task
+    def generate_audio_task(self) -> Task:
+        return Task(config=self.tasks_config['generate_audio_task'])  # type: ignore[index]
+
 
     @task
     def score_storylines_task(self) -> Task:
@@ -158,60 +146,17 @@ class Flywheel():
         return Task(
             config=self.tasks_config['handoff_to_production_task'], # type: ignore[index]
         )
+    @task
+    def create_scenes_task(self) -> Task:
+        return Task(config=self.tasks_config['create_scenes_task'])  # type: ignore[index]
 
-    # @task
-    # def create_scenes_task(self) -> Task:
-    #     return Task(
-    #         config=self.tasks_config['create_scenes_task'], # type: ignore[index]
-    #     )
+    @task
+    def generate_visuals_task(self) -> Task:
+        return Task(config=self.tasks_config['generate_visuals_task'])  # type: ignore[index]
 
-    # @task
-    # def generate_visuals_task(self) -> Task:
-    #     return Task(
-    #         config=self.tasks_config['generate_visuals_task'], # type: ignore[index]
-    #     )
-
-    # @task
-    # def generate_audio_task(self) -> Task:
-    #     return Task(
-    #         config=self.tasks_config['generate_audio_task'], # type: ignore[index]
-    #     )
-
-    # @task
-    # def assemble_video_task(self) -> Task:
-    #     return Task(
-    #         config=self.tasks_config['assemble_video_task'], # type: ignore[index]
-    #     )
-    
-    # @agent
-    # def researcher(self) -> Agent:
-    #     return Agent(
-    #         config=self.agents_config['researcher'], # type: ignore[index]
-    #         verbose=True
-    #     )
-
-    # @agent
-    # def reporting_analyst(self) -> Agent:
-    #     return Agent(
-    #         config=self.agents_config['reporting_analyst'], # type: ignore[index]
-    #         verbose=True
-    #     )
-
-    # To learn more about structured task outputs,
-    # task dependencies, and task callbacks, check out the documentation:
-    # https://docs.crewai.com/concepts/tasks#overview-of-a-task
-    # @task
-    # def research_task(self) -> Task:
-    #     return Task(
-    #         config=self.tasks_config['research_task'], # type: ignore[index]
-    #     )
-
-    # @task
-    # def reporting_task(self) -> Task:
-    #     return Task(
-    #         config=self.tasks_config['reporting_task'], # type: ignore[index]
-    #         output_file='report.md'
-    #     )
+    @task
+    def assemble_video_task(self) -> Task:
+        return Task(config=self.tasks_config['assemble_video_task'])  # type: ignore[index]
 
     @crew
     def crew(self) -> Crew:

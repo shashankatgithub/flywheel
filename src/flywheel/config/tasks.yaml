@@ -68,6 +68,12 @@ write_script_task:
   description: >
     Write a ~500 word script in {language} language based on the selected storyline.
 
+    FORMAT CONTRACT (do NOT translate these keywords):
+    - Every scene MUST start with a bracket header exactly like: [Scene N: ...]
+      (Example: [Scene 1: Storm clouds reveal Shiva])
+    - All voiceover lines MUST use the speaker label exactly: **Narrator:**
+    - Do NOT use localized equivalents like "दृश्य", "वक्ता", "निवेशक".
+
     Requirements:
     - Strong hook in the first 3 seconds
     - Clear narrative arc
@@ -78,12 +84,16 @@ write_script_task:
     - Scenes should be detailed complementing the narration.
     - More than one scene can also be used to transition during the same narration.
   expected_output: >
-    A complete 500-word script in {language} language formatted in markdown.
+    A complete 500-word script in {language} language formatted in markdown,
+    using [Scene N: ...] blocks and **Narrator:** speaker lines (see format contract).
   agent: scriptwriter
 
 critique_script_task:
   description: >
     Review and critique the script.
+
+    IMPORTANT: Preserve the script markup contract. Do not suggest translating
+    [Scene N: ...] or **Narrator:** labels.
 
     Provide feedback on:
     - Hook effectiveness
@@ -98,6 +108,11 @@ revise_script_task:
   description: >
     Revise the script based on the critique.
 
+    IMPORTANT: Preserve the script markup contract. The revised script MUST still use:
+    - [Scene N: ...]
+    - **Narrator:**
+    Do NOT translate these keywords even when {language} is not English.
+
     Output BOTH:
     - Original version
     - Revised version
@@ -111,6 +126,9 @@ revise_script_task:
 human_approval_task:
   description: >
     Present scripts for human approval.
+
+    IMPORTANT: The final approved/merged script MUST preserve the script markup contract:
+    [Scene N: ...] headers and **Narrator:** labels.
 
     Allow for:
     - Approval of original version
@@ -130,66 +148,85 @@ handoff_to_production_task:
 
 create_scenes_task:
   description: >
-    Break the approved script into individual scenes.
+    Convert the provided script from previous task into a structured storyboard suitable for a vertical short-form video.
 
-    For each scene provide:
-    - Scene number
-    - On-screen narration
-    - Visual description
-    - Duration (seconds)
+    INPUT FORMAT REQUIREMENT:
+    - The script MUST contain scene headers in this exact form: [Scene N: ...]
+    - Narration lines MUST use **Narrator:** 
+    This is language-agnostic and MUST be preserved for multilingual scripts.
+
+    IMPORTANT:
+    - Each scene must include MULTIPLE interrelated images ("shots") that create transitions/pacing within the same scene.
+    - Shots within a scene must be visually coherent (same location/characters/palette) but vary camera framing for movement.
+
+    Use the tool "Create Scenes".
+    Set shots_per_scene = {shots_per_scene}.
+
+    Output a JSON storyboard containing:
+    - narration_text (full voiceover)
+    - scenes[] with: scene number, description, narration (per-scene), shots[]
+    - shots[] flattened with shot_id and prompt
   expected_output: >
-    A structured scene list formatted in markdown.
+    A JSON object with keys:
+    - narration_text
+    - scenes (array)
+    - shots (array of {shot_id, prompt, scene})
   agent: scene_director
 
 generate_visuals_task:
   description: >
-    Generate a vertical (9:16) visual for each scene using
-    OpenAI image generation.
+    Generate vertical (9:16) images for each planned SHOT in the storyboard.
 
-    Use the tool "Generate Scene Images" with newline-separated scene prompts.
+    Use the tool "Generate Scene Images".
+    Pass shots_json = the storyboard.shots array from the previous task.
+    Set output_dir = {images_output_dir}.
+    Use size = 1024x1536 and quality = auto (vertical 9:16).
 
-    Each visual must:
-    - Match the scene description
-    - Be visually engaging
-    - Be suitable for short-form social video
+    Naming requirement:
+    - Save images as <shot_id>.png (e.g., scene01-A.png, scene01-B.png) so multiple images can belong to the same scene.
+
+    Provide a short style_guide so visuals are coherent across the whole video.
   expected_output: >
-    A list of generated image file references mapped to scene numbers.
+    A JSON object containing:
+    - output_dir
+    - image_paths (ordered list aligned to storyboard.shots)
   agent: visual_generator
 
 generate_audio_task:
   description: >
-    Generate:
-    1. Voiceover audio from the script using OpenAI TTS
-    2. Background music that complements the tone of the video using Pixabay
+    Generate a single narration voiceover for the full narration_text.
 
-    Use the tool "Generate Voice and Music" and then generate captions using
-    the tool "Generate Captions (SRT)".
+    Use the tool "Generate Narration Audio".
+    Set output_path = {audio_output_path}.
 
     Ensure:
     - Clear narration
     - Music does not overpower voice
   expected_output: >
-    File references for:
-    - Voiceover audio
-    - Background music
-    - Captions (SRT)
+    A JSON object with key:
+    - audio_path
   agent: audio_producer
 
 assemble_video_task:
   description: >
-    Assemble the final vertical video by combining:
-    - Scene visuals
-    - Voiceover narration
-    - Background music
+    Assemble the final vertical MP4 by combining ALL generated shot images (in order) with the narration audio.
 
     Use the tool "Assemble Final Video".
+    Inputs:
+    - image_paths from the visuals tool output (this includes scene01-A/B/etc)
+    - audio_path from the narration tool output (pass this as voice_path to the tool)
 
-    Provide the SRT path separately even if captions are not burned-in.
+    Set output_path = {video_output_path}.
+    Prefer auto-timing: set clip_duration = 0.0. Use fps=24 and transition_duration=0.4.
 
     Output must:
     - Be 9:16 aspect ratio
     - Meet YouTube Shorts & Instagram Reels specs
+    - Ensure the full storyboard is represented: all shots must appear in the final video.
+    - Prefer auto-timing based on narration length (distribute durations across all images) and apply smooth transitions.
   expected_output: >
-    A final rendered video file (MP4), the captions file (SRT), and a confirmation message:
-    "Video ready for publishing".
+    A JSON object with key:
+    - video_path
+
+    And a confirmation message: "Video ready for publishing".
   agent: video_assembler

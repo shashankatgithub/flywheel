@@ -1,13 +1,20 @@
 from flywheel.tools.production_tools import (
 	AssembleVideoTool,
+	GenerateNarrationAudioTool,
 	GenerateSceneImagesTool,
-	GenerateSRTTool,
-	GenerateVoiceAndMusicTool,
 )
+
+from flywheel.tools.storyboard_tools import CreateScenesTool
+
+__all__ = [
+	"AssembleVideoTool",
+	"GenerateNarrationAudioTool",
+	"GenerateSceneImagesTool",
+	"CreateScenesTool",
+]
 
 __all__ = [
 	"GenerateSceneImagesTool",
-	"GenerateVoiceAndMusicTool",
-	"GenerateSRTTool",
+	"GenerateNarrationAudioTool",
 	"AssembleVideoTool",
 ]
