@@ -40,10 +40,10 @@ def run():
     max_scenes = 3
 
     inputs = {
-        'topic': 'Why is Mahashivratri celebrated?',
-        'theme': 'Hindu Mythology',
+        'topic': 'Consolidation in B2C AI market',
+        'theme': 'AI and Future Technology',
         'current_year': str(datetime.now().year),
-        'language': 'Hindi',
+        'language': 'English',
         # Storyboard vars
         **({'script_path': str(script_path)} if script_path else {}),
         "shots_per_scene": 2,

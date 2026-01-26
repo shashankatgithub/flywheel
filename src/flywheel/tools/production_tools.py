@@ -129,7 +129,7 @@ class GenerateNarrationAudioInput(BaseModel):
         None,
         description="Path for the voiceover WAV. Defaults to output/crewai/run_*/audio/voice.wav",
     )
-    voice: str = Field("alloy", description="OpenAI TTS voice.")
+    voice: str = Field("ash", description="OpenAI TTS voice.")
 
 
 class GenerateNarrationAudioTool(BaseTool):
@@ -140,7 +140,7 @@ class GenerateNarrationAudioTool(BaseTool):
     )
     args_schema: Type[BaseModel] = GenerateNarrationAudioInput
 
-    def _run(self, narration_text: str, output_path: Optional[str] = None, voice: str = "alloy") -> str:
+    def _run(self, narration_text: str, output_path: Optional[str] = None, voice: str = "ash") -> str:
         run_dir = _default_run_dir() / "audio"
         run_dir.mkdir(parents=True, exist_ok=True)
 

@@ -101,11 +101,6 @@ class Flywheel():
         )
     
     @task
-    def generate_audio_task(self) -> Task:
-        return Task(config=self.tasks_config['generate_audio_task'])  # type: ignore[index]
-
-
-    @task
     def score_storylines_task(self) -> Task:
         return Task(
             config=self.tasks_config['score_storylines_task'], # type: ignore[index]
@@ -141,14 +136,21 @@ class Flywheel():
         return Task(
             config=self.tasks_config['human_approval_task'], # type: ignore[index]
         )
+    
     @task
     def handoff_to_production_task(self) -> Task:
         return Task(
             config=self.tasks_config['handoff_to_production_task'], # type: ignore[index]
         )
+    
+    
     @task
     def create_scenes_task(self) -> Task:
         return Task(config=self.tasks_config['create_scenes_task'])  # type: ignore[index]
+    
+    @task
+    def generate_audio_task(self) -> Task:
+        return Task(config=self.tasks_config['generate_audio_task'])  # type: ignore[index]
 
     @task
     def generate_visuals_task(self) -> Task:

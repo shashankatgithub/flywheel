@@ -101,7 +101,7 @@ class Engine:
         narration_text: str,
         *,
         output_path: PathLike,
-        voice: str = "alloy",
+        voice: str = "ash",
         provider: Optional[str] = None,
     ) -> str:
         provider = provider or self.config.voice_provider

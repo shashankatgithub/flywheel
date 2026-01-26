@@ -97,17 +97,17 @@ class CreateScenesTool(BaseTool):
 
                 if letter == "A":
                     shot_prompt = (
-                        f"{desc}. Establishing shot. Vertical 9:16, cinematic, high detail, devotional atmosphere, "
+                        f"{desc}. Establishing shot. Vertical 9:16, high detail, "
                         "consistent character/style with adjacent shots, no on-screen text."
                     )
                 elif letter == "B":
                     shot_prompt = (
                         f"{desc}. Close-up / detail shot to create a smooth transition from the previous shot. "
-                        "Vertical 9:16, cinematic, match lighting and palette, no on-screen text."
+                        "Vertical 9:16, high detail, match lighting and palette, no on-screen text."
                     )
                 else:
                     shot_prompt = (
-                        f"{desc}. Alternate angle cutaway for pacing. Vertical 9:16, cinematic, "
+                        f"{desc}. Alternate angle cutaway for pacing. Vertical 9:16, high detail, "
                         "keep continuity, no on-screen text."
                     )
 

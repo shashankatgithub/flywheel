@@ -27,7 +27,7 @@ class OpenAIVoiceProvider(VoiceProvider):
         text: str,
         *,
         output_path: Path,
-        voice: str = "alloy",
+        voice: str = "ash",
         model: str = "gpt-4o-mini-tts",
     ) -> Path:
         output_path.parent.mkdir(parents=True, exist_ok=True)
