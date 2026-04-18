@@ -9,6 +9,7 @@ venv/
 
 # Generated runs & outputs
 runs/
+output/
 engine/video/
 engine/video/**/*.mp4
 engine/video/**/*.png

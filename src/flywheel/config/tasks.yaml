@@ -1,17 +1,266 @@
-research_task:
+discover_topics_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
-  expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    Identify content topics for the {theme}. Conduct a thorough research about {topic}.
+    Make sure you find any interesting and relevant information in {language} language, given
+    the current year is {current_year}, the format should be for youtube shorts and instagram reels.
+    Use:
+    - Channel metadata (category, language, platform)
+    - Niche definition
+    - Brand ideology (if provided)
 
-reporting_task:
-  description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    Focus on YouTube Short and Instagram Reels first content opportunities.
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    A list of 10–15 content topics with a brief explanation for each,
+    formatted as a markdown list.
+  output_file: output/tasks/discover_topics_task.md
+  agent: topic_strategist
+
+score_topics_task:
+  description: >
+    Score and rank the identified topics based on their probability
+    of going viral on YouTube as a short and Instagram as a reel.
+
+    Consider:
+    - Trend relevance
+    - Audience curiosity
+    - Emotional pull
+    - Platform compatibility
+  expected_output: >
+    A ranked table of topics with a "Viral Probability Score" (1–10)
+    and a short justification for each score.
+  output_file: output/tasks/score_topics_task.md
+  agent: research_analyst
+
+research_storylines_task:
+  description: >
+    Research the top-ranked topics in {language} language and extract proven storylines.
+
+    For each selected topic, identify:
+    - Highly viewed examples
+    - Frequently shared narratives
+    - Emerging or trending angles
+  expected_output: >
+    A structured list of storylines in {language} language grouped by topic, including
+    references to why each storyline performs well.
+  output_file: output/tasks/research_storylines_task.md
+  agent: storyline_analyst
+
+score_storylines_task:
+  description: >
+    Score each storyline using the following criteria:
+    - Viewership potential
+    - Engagement potential
+    - Shareability potential
+
+    Rank storylines within each topic.
+  expected_output: >
+    A comparison table with columns:
+    Topic | Storyline | Viewership Score | Engagement Score | Shareability Score
+  output_file: output/tasks/score_storylines_task.md
+  agent: storyline_analyst
+
+select_storyline_task:
+  description: >
+    Select the single best storyline of {language} language based on the highest overall score
+    and strategic fit for YouTube and Instagram.
+  expected_output: >
+    A clear statement of the selected storyline with reasoning
+    for why it was chosen.
+  output_file: output/tasks/select_storyline_task.md
+  agent: research_analyst
+
+write_script_task:
+  description: >
+    Write a script for 30 to 60 seconds in {language} language based on the selected storyline.
+
+    FORMAT CONTRACT (do NOT translate these keywords):
+    - Every scene MUST start with a bracket header exactly like: [Scene N: ...]
+      (Example: [Scene 1: Storm clouds reveal Shiva])
+    - All voiceover lines MUST use the speaker label exactly: **Narrator:**
+    - Do NOT use localized equivalents like "दृश्य", "वक्ता", "निवेशक".
+
+    Requirements:
+    - Strong hook in the first 3 seconds
+    - Clear narrative arc
+    - Optimized pacing for YouTube Shorts
+    - Sections adaptable for Instagram Reels
+    - The narration should be 30 seconds to 60 seconds long based on the content.
+    - Increase the number of scenes to match pacing of narration.
+    - Scenes should be detailed complementing the narration.
+    - More than one scene can also be used to transition during the same narration.
+    - The script should also have voiceIntructions to guide the tone and style of narration.
+      (Example : Speak in a cheerful and positive tone., Confident but not aggressive., etc)
+  expected_output: >
+    - A complete script for 30 to 60 seconds in {language} language formatted in markdown,
+      using [Scene N: ...] blocks and **Narrator:** speaker lines (see format contract).
+    - voiceIntructions
+  output_file: output/tasks/write_script_task.md
+  agent: scriptwriter
+
+critique_script_task:
+  description: >
+    Review and critique the script.
+
+    IMPORTANT: Preserve the script markup contract. Do not suggest translating
+    [Scene N: ...] or **Narrator:** labels.
+
+    Provide feedback on:
+    - Hook effectiveness
+    - Pacing
+    - Clarity
+    - Emotional impact
+  expected_output: >
+    A detailed critique with actionable improvement suggestions.
+  output_file: output/tasks/critique_script_task.md
+  agent: script_editor
+
+revise_script_task:
+  description: >
+    Revise the script based on the critique.
+
+    IMPORTANT: Preserve the script markup contract. The revised script MUST still use:
+    - [Scene N: ...]
+    - **Narrator:**
+    - voiceInstructions
+    Do NOT translate these keywords even when {language} is not English.
+
+    Output BOTH:
+    - Original version
+    - Revised version
+  expected_output: >
+    A markdown document containing:
+    1. Original Script
+    2. Revised Script
+    3. Changes made in original script with reasoning 
+  output_file: output/tasks/revise_script_task.md
+  agent: scriptwriter
+
+human_approval_task:
+  description: >
+    Present scripts for human approval.
+
+    IMPORTANT: The final approved/merged script MUST preserve the script markup contract:
+    [Scene N: ...] headers and **Narrator:** labels.
+
+    Allow for:
+    - Approval of original version
+    - Approval of revised version
+    - Merge of both into a final version
+  expected_output: >
+    A summary stating which version was approved and the final merged script.
+  output_file: output/tasks/human_approval_task.md
+  agent: script_editor
+
+handoff_to_production_task:
+  description: >
+    Finalize the approved script and declare readiness for production.
+  expected_output: >
+    A production-ready script with a confirmation message:
+    "Approved for Creative Production".
+  output_file: output/tasks/handoff_to_production_task.md
+  agent: creative_producer
+
+create_scenes_task:
+  description: >
+    Convert the provided script from previous task into a structured storyboard suitable for a vertical short-form video.
+    Available transition options [fade, fadeblack, fadewhite, wiperight, wipeleft, wipeup, wipedown, zoomin, cut]
+
+    INPUT FORMAT REQUIREMENT:
+    - The script MUST contain scene headers in this exact form: [Scene N: ...]
+    - Narration lines MUST use **Narrator:** 
+    This is language-agnostic and MUST be preserved for multilingual scripts.
+
+    IMPORTANT:
+    - Each scene must include MULTIPLE interrelated images ("shots") that create transitions/pacing within the same scene.
+    - Shots within a scene must be visually coherent (same location/characters/palette) but vary camera framing or actions for movement.
+
+    Output a JSON storyboard containing:
+    - narration_text (combined full voiceover)
+    - voiceInstructions
+    - scenes[] with: scene, scene_id, description, narration (per-scene), shots[]
+      scene is number starting from 1
+      scene_id is "sceneXX" (e.g., scene01, scene02)
+      description is a brief summary of the scene setting and action
+      narration is the voiceover text for that scene only
+      shots[] contains:
+        - shot_id: "sceneXX-A", "sceneXX-B", etc.
+        - prompt: detailed visual description for image generation
+        - transition: one of the available transition options to next shot
+        - scene to link back to scenes
+    - shots[] flattened with shot_id and prompt and scene to link back to scenes to generate detailed visuals
+  expected_output: >
+    A JSON object with keys:
+    - narration_text
+    - voiceInstructions
+    - scenes (array)
+    - shots (array of {shot_id, prompt, tranistion})
+  output_file: output/tasks/create_scenes_task.json
+  agent: scene_director
+
+generate_visuals_task:
+  description: >
+    Generate vertical (9:16) images for each planned SHOT in the storyboard.
+
+    Use the tool "Generate Scene Images".
+    Pass:
+    - shots_json = {create_scenes_task.shots}
+
+    Set output_dir = {images_output_dir}.
+    Use size = 1024x1536 and quality = auto (vertical 9:16).
+
+    Naming requirement:
+    - Save images as <shot_id>.png (e.g., scene01-A.png, scene01-B.png) so multiple images can belong to the same scene.
+
+    Provide a short style_guide so visuals are coherent across the whole video.
+  expected_output: >
+    A JSON object containing:
+    - output_dir
+    - image_paths (ordered list aligned to storyboard.shots)
+  output_file: output/tasks/generate_visuals_task.json
+  agent: visual_generator
+
+generate_audio_task:
+  description: >
+    Generate a single narration voiceover for the full narration_text.
+
+    Use the tool "Generate Narration Audio".
+    Set output_path = {audio_output_path}.
+    Set instructions = {create_scenes_task.voiceInstructions}
+
+    Ensure:
+    - Clear narration
+    - Music does not overpower voice
+  expected_output: >
+    A JSON object with key:
+    - audio_path
+  agent: audio_producer
+
+assemble_video_task:
+  description: >
+    Assemble the final vertical MP4 by combining ALL generated shot images (in order) with the narration audio.
+
+    Use the tool "Assemble Final Video".
+
+    IMPORTANT :
+    - Extract transitions from {create_scenes_task.shots}
+    - Match each transition to its corresponding image by shot_id order
+    - Pass transitions as an ordered array aligned with image_paths
+    
+    Inputs:
+    - image_paths from the visuals tool output (this includes scene01-A/B/etc)
+    - audio_path from the narration tool output (pass this as voice_path to the tool)
+
+    Set output_path = {video_output_path}.
+    Prefer auto-timing: set clip_duration = 0.0. Use fps=24 and transition_duration=0.4.
+
+    Output must:
+    - Be 9:16 aspect ratio
+    - Meet YouTube Shorts & Instagram Reels specs
+    - Ensure the full storyboard is represented: all shots must appear in the final video.
+    - Prefer auto-timing based on narration length (distribute durations across all images) and apply smooth transitions.
+  expected_output: >
+    A JSON object with key:
+    - video_path
+
+    And a confirmation message: "Video ready for publishing".
+  agent: video_assembler
